@@ -1,0 +1,19 @@
+43:  generateStoryboard, 
+44:  generateVisualPreview, 
+47:  generateCharacterPortrait,
+48:  generateEnvironmentBlueprint,
+50:  generateMagicPrompt,
+66:const generateId = () => {
+601:      const imageUrl = await generateVisualPreview(
+613:      const asset: GalleryAsset = { id: generateId(), url: imageUrl, projectId, projectTitle: project.title, sceneId, timestamp: Date.now(), originalText: scene.originalText, videoPrompt: scene.videoPrompt, cameraMovement: scene.cameraMovement, voiceOverPrompt: scene.voiceOverPrompt, voiceOverScript: scene.voiceOverScript, aspectRatio: project.aspectRatio };
+686:      const magicPrompt = await generateMagicPrompt(scene, user.studioName);
+750:      const storyboard = await generateStoryboard(text, duration, config.maxClips, styles, config.characterLimit, includeNarrativeVO, activeProjectRef?.storyboard.characters || [], multiplier, user.isWatermarkEnabled, user.studioName, user.watermarkConfig, !settingSwitch, (msg) => setLoadingMessage(msg), existingEnvironments);
+844:             updatedChars[i].masterReference = await generateCharacterPortrait(updatedChars[i], styles.join(' '), updatedChars[i].userReference, user.isWatermarkEnabled, user.studioName, user.watermarkConfig);
+846:             console.error(`Failed to generate portrait for ${updatedChars[i].name}`, e);
+852:      // LOCATION REGISTRY: Always generate master reference if missing, regardless of lock
+856:          updatedEnv.masterReference = await generateEnvironmentBlueprint(updatedEnv, styles.join(' '), updatedEnv.userReference, user.isWatermarkEnabled, user.studioName, user.watermarkConfig);
+858:          console.error(`Failed to generate environment blueprint`, e);
+862:      const safeScenes = (updatedStoryboard.scenes || []).filter(Boolean).map(s => ({ ...s, id: generateId(), isGeneratingImage: true }));
+893:        finalizedProject = { id: generateId(), title: text.split(' ').slice(0, 4).join(' ') + '...', timestamp: Date.now(), storyboard: { ...updatedStoryboard, scenes: safeScenes, characters: updatedChars, environment: updatedEnv, environments: [updatedEnv] }, activeStyles: styles, sourceText: text, aspectRatio };
+1390:                                onRegenerateImage={(sId) => handleRegenImage(user.projects[0].id, sId)} 
+1446:                                    onRegenerateImage={(sId) => handleRegenImage(project.id, sId)} 
